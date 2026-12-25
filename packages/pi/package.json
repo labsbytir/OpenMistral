@@ -1,0 +1,8 @@
+{
+  "name": "@openmistral/pi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi extension that registers OpenMistral as an OpenAI-compatible provider served by the local OpenMistral gateway.",
+  "keywords": ["pi", "pi-extension", "openmistral", "mistral", "vibe"]
+}

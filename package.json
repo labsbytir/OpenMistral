@@ -29,7 +29,8 @@
   "type": "module",
   "workspaces": [
     "packages/opencode",
-    "packages/openchamber"
+    "packages/openchamber",
+    "packages/gateway"
   ],
   "exports": {
     ".": "./packages/opencode/index.ts",
@@ -44,9 +45,11 @@
   "scripts": {
     "build": "bun build packages/opencode/index.ts --target node --format esm --outfile packages/openchamber/plugin/index.js && cp packages/opencode/src/bridge.py packages/openchamber/plugin/bridge.py",
     "test": "cd packages/opencode && bun test --timeout 30000",
+    "test:gateway": "cd packages/gateway && bun test",
     "typecheck": "cd packages/opencode && bun check --no-script",
     "typecheck:tsc": "cd packages/opencode && tsc --noEmit",
-    "check": "bun run typecheck && bun run test && bun run build"
+    "sync": "cp packages/mcp-server/server.py packages/picoclaw/bin/openmistral-mcp && cp packages/mcp-server/server.py packages/minimax/bin/openmistral-mcp",
+    "check": "bun run typecheck && bun run test && bun run test:gateway && bun run build && python3 -m py_compile packages/hermes/__init__.py packages/mcp-server/server.py"
   },
   "peerDependencies": {
     "@opencode/plugin": "^2.2.5"

@@ -1,0 +1,16 @@
+{
+  "id": "openmistral",
+  "name": "OpenMistral",
+  "description": "Run the Mistral Vibe CLI as an OpenClaw text inference backend",
+  "cliBackends": ["openmistral-cli"],
+  "setup": {
+    "cliBackends": ["openmistral-cli"]
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

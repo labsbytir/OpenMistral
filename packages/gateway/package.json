@@ -1,0 +1,14 @@
+{
+  "name": "@openmistral/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI-compatible local gateway over the Mistral Vibe bridge, so any agent that takes a custom base URL can use OpenMistral.",
+  "bin": {
+    "openmistral-gateway": "./server.ts"
+  },
+  "scripts": {
+    "start": "bun server.ts",
+    "test": "bun test"
+  }
+}

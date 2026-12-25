@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "openmistral": {
+      "command": "python3",
+      "args": ["${PLUGIN_ROOT}/bin/openmistral-mcp"],
+      "env": {
+        "OPENMISTRAL_GATEWAY_URL": "http://127.0.0.1:8787"
+      }
+    }
+  }
+}
