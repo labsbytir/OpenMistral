@@ -1,0 +1,5 @@
+name: openmistral
+kind: model-provider
+version: 0.1.0
+description: OpenMistral - Mistral Vibe models through the Vibe ACP CLI (vibe-acp)
+author: tir labs

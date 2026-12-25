@@ -1,0 +1,16 @@
+{
+  "name": "@openmistral/opencode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode provider plugin for Mistral Vibe models, with the Python bridge that talks to the installed Vibe runtime.",
+  "exports": {
+    ".": "./index.ts",
+    "./server": "./index.ts"
+  },
+  "scripts": {
+    "test": "bun test --timeout 30000",
+    "typecheck": "bun check --no-script",
+    "typecheck:tsc": "tsc --noEmit"
+  }
+}

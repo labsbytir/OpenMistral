@@ -1,8 +1,8 @@
-// node_modules/@opencode/plugin/dist/promise/plugin.js
+// node_modules/.bun/@opencode+plugin@2.4.2+6961ff4f551627a5/node_modules/@opencode/plugin/dist/promise/plugin.js
 function define(plugin) {
   return plugin;
 }
-// node_modules/effect/dist/Pipeable.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Pipeable.js
 var pipeArguments = (self, args) => {
   switch (args.length) {
     case 0:
@@ -45,7 +45,7 @@ var Class = /* @__PURE__ */ function() {
   return PipeableBase;
 }();
 
-// node_modules/effect/dist/Function.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Function.js
 var dual = function(arity, body) {
   if (typeof arity === "function") {
     return function() {
@@ -117,7 +117,7 @@ function memoizeIdempotent(f) {
   };
 }
 
-// node_modules/effect/dist/internal/equal.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/equal.js
 var getAllObjectKeys = (obj) => {
   const keys = new Set(Reflect.ownKeys(obj));
   if (obj.constructor === Object)
@@ -150,13 +150,13 @@ var bufferBytes = (buffer) => {
   }
 };
 
-// node_modules/effect/dist/internal/hash.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/hash.js
 var backEdges = 0;
 var addBackEdge = () => {
   backEdges++;
 };
 
-// node_modules/effect/dist/Predicate.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Predicate.js
 function isString(input) {
   return typeof input === "string";
 }
@@ -192,7 +192,7 @@ function isError(input) {
   return input instanceof Error;
 }
 
-// node_modules/effect/dist/Hash.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Hash.js
 var symbol = "~effect/Hash";
 var hash = (self) => {
   switch (typeof self) {
@@ -319,7 +319,7 @@ var randomHashCache = /* @__PURE__ */ new WeakMap;
 var hashCache = /* @__PURE__ */ new WeakMap;
 var visitedObjects = /* @__PURE__ */ new WeakSet;
 
-// node_modules/effect/dist/Equal.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Equal.js
 var symbol2 = "~effect/Equal";
 function equals() {
   if (arguments.length === 1) {
@@ -501,7 +501,7 @@ function makeCompareSet(equivalence) {
 }
 var isEqual = (u) => hasProperty(u, symbol2);
 
-// node_modules/effect/dist/Redactable.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Redactable.js
 var symbolRedactable = /* @__PURE__ */ Symbol.for("~effect/Redactable");
 var isRedactable = (u) => hasProperty(u, symbolRedactable);
 function redact(u) {
@@ -524,7 +524,7 @@ var emptyContext = {
   }
 };
 
-// node_modules/effect/dist/Formatter.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Formatter.js
 function format(input, options) {
   const space = options?.space ?? 0;
   const ancestors = new WeakSet;
@@ -695,7 +695,7 @@ function isJsonPrimitiveWrapper(object) {
   return false;
 }
 
-// node_modules/effect/dist/Inspectable.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Inspectable.js
 var NodeInspectSymbol = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom");
 var toJson = (input) => {
   try {
@@ -722,7 +722,7 @@ var BaseProto = {
   }
 };
 
-// node_modules/effect/dist/internal/stackTraceLimit.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/stackTraceLimit.js
 var isStackTraceLimitWritable = () => {
   const desc = Object.getOwnPropertyDescriptor(Error, "stackTraceLimit");
   if (desc === undefined) {
@@ -738,7 +738,7 @@ var setStackTraceLimit = (value) => {
   }
 };
 
-// node_modules/effect/dist/Utils.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Utils.js
 class SingleShotGen {
   constructor(self) {
     this.value = self;
@@ -780,7 +780,7 @@ var pickInternalCall = () => {
 };
 var internalCall = /* @__PURE__ */ pickInternalCall();
 
-// node_modules/effect/dist/internal/record.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/record.js
 function assignProperty(self, key, value) {
   if (key === "__proto__") {
     Object.defineProperty(self, key, {
@@ -805,7 +805,7 @@ function assignProperties(self, source) {
   }
 }
 
-// node_modules/effect/dist/internal/core.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/core.js
 var EffectTypeId = `~effect/Effect`;
 var ExitTypeId = `~effect/Exit`;
 var effectVariance = {
@@ -1203,13 +1203,13 @@ var DoneVoid = {
   value: undefined
 };
 
-// node_modules/effect/dist/Effectable.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Effectable.js
 var Prototype2 = (options) => makePrimitiveProto({
   op: options.label,
   [evaluate]: options.evaluate
 });
 
-// node_modules/effect/dist/Equivalence.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Equivalence.js
 var make = (isEquivalent) => (self, that) => self === that || isEquivalent(self, that);
 var isStrictEquivalent = (x, y) => x === y;
 var strictEqual = () => isStrictEquivalent;
@@ -1225,7 +1225,7 @@ function Array_(item) {
   });
 }
 
-// node_modules/effect/dist/internal/option.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/option.js
 var TypeId = "~effect/Option";
 var CommonProto = {
   [TypeId]: {
@@ -1291,7 +1291,7 @@ var SomeImpl = function(value) {
 SomeImpl.prototype = SomeProto;
 var some = (value) => new SomeImpl(value);
 
-// node_modules/effect/dist/internal/result.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/result.js
 var TypeId2 = "~effect/Result";
 var CommonProto2 = {
   [TypeId2]: {
@@ -1357,7 +1357,7 @@ var SuccessImpl = function(success) {
 SuccessImpl.prototype = SuccessProto;
 var succeed = (success) => new SuccessImpl(success);
 
-// node_modules/effect/dist/Order.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Order.js
 function make2(compare) {
   return (self, that) => self === that ? 0 : compare(self, that);
 }
@@ -1375,7 +1375,7 @@ var isGreaterThan = (O) => dual(2, (self, that) => O(self, that) === 1);
 var isLessThanOrEqualTo = (O) => dual(2, (self, that) => O(self, that) !== 1);
 var isGreaterThanOrEqualTo = (O) => dual(2, (self, that) => O(self, that) !== -1);
 
-// node_modules/effect/dist/Option.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Option.js
 var none2 = () => none;
 var some2 = some;
 var isNone2 = isNone;
@@ -1393,7 +1393,7 @@ var liftThrowable = (f) => (...a) => {
 };
 var filter = /* @__PURE__ */ dual(2, (self, predicate) => isNone2(self) ? none2() : predicate(self.value) ? some2(self.value) : none2());
 
-// node_modules/effect/dist/Context.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Context.js
 var ServiceTypeId = "~effect/Context/Service";
 var Service = function() {
   function KeyClass() {}
@@ -1584,10 +1584,10 @@ var serviceNotFoundError = (service) => {
 };
 var Reference = Service;
 
-// node_modules/effect/dist/internal/array.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/array.js
 var isArrayNonEmpty = (self) => self.length > 0;
 
-// node_modules/effect/dist/Result.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Result.js
 var succeed2 = succeed;
 var fail2 = fail;
 var isFailure2 = isFailure;
@@ -1598,7 +1598,7 @@ var match2 = /* @__PURE__ */ dual(2, (self, {
   onSuccess
 }) => isFailure2(self) ? onFailure(self.failure) : onSuccess(self.success));
 
-// node_modules/effect/dist/Array.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Array.js
 var Array2 = globalThis.Array;
 var append = /* @__PURE__ */ dual(2, (self, last) => [...self, last]);
 var isArray = Array2.isArray;
@@ -1607,7 +1607,7 @@ var isReadonlyArrayNonEmpty = isArrayNonEmpty;
 var empty2 = () => [];
 var map2 = /* @__PURE__ */ dual(2, (self, f) => self.map(f));
 
-// node_modules/effect/dist/Scheduler.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Scheduler.js
 var Scheduler = /* @__PURE__ */ Reference("effect/Scheduler", {
   fiberCached: true,
   defaultValue: () => new MixedScheduler
@@ -1724,7 +1724,7 @@ var PreventSchedulerYield = /* @__PURE__ */ Reference("effect/Scheduler/PreventS
   defaultValue: () => false
 });
 
-// node_modules/effect/dist/Data.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Data.js
 var Class2 = class extends Class {
   constructor(props) {
     super();
@@ -1735,21 +1735,21 @@ var Class2 = class extends Class {
 };
 var TaggedError2 = TaggedError;
 
-// node_modules/effect/dist/encoding/EncodingError.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/encoding/EncodingError.js
 var EncodingErrorTypeId = "~effect/encoding/EncodingError";
 
 class EncodingError extends (/* @__PURE__ */ TaggedError2("EncodingError")) {
   [EncodingErrorTypeId] = EncodingErrorTypeId;
 }
 
-// node_modules/effect/dist/Tracer.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Tracer.js
 var ParentSpanKey = "effect/Tracer/ParentSpan";
 var TracerKey = "effect/Tracer";
 
-// node_modules/effect/dist/internal/metric.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/metric.js
 var FiberRuntimeMetricsKey = "effect/Metric/FiberRuntimeMetrics";
 
-// node_modules/effect/dist/internal/references.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/references.js
 var CurrentStackFrame = /* @__PURE__ */ Reference("effect/References/CurrentStackFrame", {
   fiberCached: true,
   defaultValue: constUndefined
@@ -1767,7 +1767,7 @@ var MinimumLogLevel = /* @__PURE__ */ Reference("effect/References/MinimumLogLev
   defaultValue: () => "Info"
 });
 
-// node_modules/effect/dist/internal/effect.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js
 class Interrupt extends ReasonBase {
   constructor(fiberId, annotations = constEmptyAnnotations) {
     super("Interrupt", annotations, "Interrupted");
@@ -2701,20 +2701,20 @@ var logLevelColors = {
   Fatal: [colors.bgBrightRed, colors.black]
 };
 
-// node_modules/effect/dist/Cause.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Cause.js
 var isFailReason2 = isFailReason;
 var die2 = causeDie;
 var map4 = causeMap;
 var IllegalArgumentError2 = IllegalArgumentError;
 
-// node_modules/effect/dist/Exit.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Exit.js
 var succeed4 = exitSucceed;
 var failCause2 = exitFailCause;
 var fail4 = exitFail;
 var void_2 = exitVoid;
 var isSuccess3 = exitIsSuccess;
 
-// node_modules/effect/dist/internal/dateTime.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/dateTime.js
 var TypeId4 = "~effect/DateTime";
 var TimeZoneTypeId = "~effect/DateTime/TimeZone";
 var Proto2 = {
@@ -2912,11 +2912,11 @@ var formatIsoOffset = (self) => {
 };
 var formatIsoZoned = (self) => self.zone._tag === "Offset" ? formatIsoOffset(self) : `${formatIsoOffset(self)}[${self.zone.id}]`;
 
-// node_modules/effect/dist/String.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/String.js
 var String2 = globalThis.String;
 var trim = (self) => self.trim();
 
-// node_modules/effect/dist/Effect.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Effect.js
 var tryPromise2 = tryPromise;
 var succeed5 = succeed3;
 var suspend2 = suspend;
@@ -2936,7 +2936,7 @@ var mapBothEager2 = mapBothEager;
 var flatMapEager2 = flatMapEager;
 var fnUntracedEager2 = fnUntracedEager;
 
-// node_modules/effect/dist/encoding/Base64.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/encoding/Base64.js
 var encode = (input) => encodeBytes(typeof input === "string" ? encoder.encode(input) : input);
 var decode = (str) => {
   const stripped = stripCrlf(str);
@@ -3049,7 +3049,7 @@ var getCode = (charCode) => {
   return codes[charCode];
 };
 
-// node_modules/effect/dist/encoding/Base64Url.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/encoding/Base64Url.js
 var encode2 = (input) => encode(input).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 var decode2 = (str) => {
   const stripped = str.replace(/[\n\r]/g, "");
@@ -3078,7 +3078,7 @@ var decode2 = (str) => {
 var decodeString = (str) => map(decode2(str), (_) => decoder2.decode(_));
 var decoder2 = /* @__PURE__ */ new TextDecoder;
 
-// node_modules/effect/dist/DateTime.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/DateTime.js
 var isDateTime2 = isDateTime;
 var isUtc2 = isUtc;
 var makeUnsafe3 = makeUnsafe2;
@@ -3087,7 +3087,7 @@ var toUtc2 = toUtc;
 var toEpochMillis2 = toEpochMillis;
 var formatIso2 = formatIso;
 
-// node_modules/effect/dist/internal/schema/annotations.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/annotations.js
 function resolve(ast) {
   return ast.checks ? ast.checks[ast.checks.length - 1].annotations : ast.annotations;
 }
@@ -3101,7 +3101,7 @@ var getExpected = /* @__PURE__ */ memoize((ast) => {
   return ast.getExpected(getExpected);
 });
 
-// node_modules/effect/dist/internal/schema/parser.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/parser.js
 var missing = /* @__PURE__ */ Symbol();
 var succeed6 = succeed4;
 var missingExit = /* @__PURE__ */ succeed6(missing);
@@ -3109,7 +3109,7 @@ var sameExit = /* @__PURE__ */ succeed6(missing);
 var toOption = (value) => value === missing ? none2() : some2(value);
 var fromOptionExit = (option) => option._tag === "None" ? missingExit : succeed6(option.value);
 
-// node_modules/effect/dist/SchemaIssue.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/SchemaIssue.js
 var TypeId5 = "~effect/SchemaIssue/Issue";
 function isIssue(u) {
   return hasProperty(u, TypeId5) && u[TypeId5] === TypeId5;
@@ -3356,7 +3356,7 @@ function findMessage(issue) {
     return message;
 }
 
-// node_modules/effect/dist/internal/schema/cause.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/cause.js
 function getSchemaIssue(cause) {
   let issue;
   for (const reason of cause.reasons) {
@@ -3377,7 +3377,7 @@ function getSchemaIssueOrThrow(cause, message) {
   return issue;
 }
 
-// node_modules/effect/dist/SchemaGetter.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/SchemaGetter.js
 var makeGetter = (fields) => Object.assign(Object.create(Prototype), fields);
 function fail6(f) {
   return transformOptionalEffect((oe, options) => fail5(f(oe, options)));
@@ -3461,7 +3461,7 @@ function decodeBase64() {
   }, input, options)));
 }
 
-// node_modules/effect/dist/internal/schema/content.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/content.js
 var ContentTypeId = /* @__PURE__ */ Symbol.for("~effect/Schema/content");
 function setContent(operation, content) {
   Object.defineProperty(operation, ContentTypeId, {
@@ -3470,7 +3470,7 @@ function setContent(operation, content) {
   return operation;
 }
 
-// node_modules/effect/dist/SchemaTransformation.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/SchemaTransformation.js
 var TypeId6 = "~effect/SchemaTransformation/Transformation";
 var Transformation = class extends Class {
   [TypeId6] = TypeId6;
@@ -3577,7 +3577,7 @@ function fromJsonString(options) {
   }));
 }
 
-// node_modules/effect/dist/SchemaAST.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/SchemaAST.js
 function makeGuard(tag) {
   return (ast) => ast._tag === tag;
 }
@@ -5481,7 +5481,7 @@ var StringTree = /* @__PURE__ */ new Declaration([], () => (input, ast, options)
 });
 var unknownToStringTree = /* @__PURE__ */ new Link(StringTree, /* @__PURE__ */ passthrough2());
 
-// node_modules/effect/dist/internal/schema/interpreter.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/interpreter.js
 var flatMapTransformation = (result, current, f) => result === sameExit ? f(current) : flatMapEager2(result, f);
 function compileTransformation(transformation) {
   const apply = compileTransformationUnsafe(transformation);
@@ -5657,7 +5657,7 @@ function compile(ast, compile, compileField, base, specialize) {
   };
 }
 
-// node_modules/effect/dist/internal/schema/compilerRegistry.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/compilerRegistry.js
 var invalid = /* @__PURE__ */ Symbol();
 var cache = /* @__PURE__ */ new WeakMap;
 var compiler;
@@ -5759,7 +5759,7 @@ function resolve2(ast) {
   return entry;
 }
 
-// node_modules/effect/dist/SchemaParser.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/SchemaParser.js
 function makeEffect(schema) {
   const ast = schema.ast;
   let parser;
@@ -5935,7 +5935,7 @@ function makeClassSync(ast, input, options, construct) {
 var normalCompiler = (ast) => resolve2(ast).parser;
 var constructorCompiler = (ast) => resolve2(ast).makeEffect;
 
-// node_modules/effect/dist/internal/schema/make.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/make.js
 var TypeId8 = "~effect/Schema/Schema";
 var RebuildOptions = /* @__PURE__ */ Symbol();
 var SchemaProto = {
@@ -5995,11 +5995,11 @@ function make7(ast, options) {
   return self;
 }
 
-// node_modules/effect/dist/RegExp.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/RegExp.js
 var RegExp2 = globalThis.RegExp;
 var escape = (string) => string.replace(/[/\\^$*+?.()|[\]{}]/g, "\\$&");
 
-// node_modules/effect/dist/internal/schema/toEquivalence.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schema/toEquivalence.js
 var toEquivalence = /* @__PURE__ */ memoize((ast) => {
   return recur(ast);
 });
@@ -6186,7 +6186,7 @@ function causeEquivalence(error, defect) {
   return (a, b) => reasons(a.reasons, b.reasons);
 }
 
-// node_modules/effect/dist/Struct.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Struct.js
 var pick = /* @__PURE__ */ dual(2, (self, keys) => {
   return buildStruct(self, (k, v) => hasPropertyKey(keys, k) ? [k, v] : undefined);
 });
@@ -6211,13 +6211,13 @@ function buildStruct(source, f) {
   return out;
 }
 
-// node_modules/effect/dist/internal/schemaError.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/schemaError.js
 var SchemaErrorTypeId = "~effect/Schema/SchemaError";
 function isSchemaError(u) {
   return hasProperty(u, SchemaErrorTypeId) && u[SchemaErrorTypeId] === SchemaErrorTypeId;
 }
 
-// node_modules/effect/dist/Schema.js
+// node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Schema.js
 var TypeId9 = TypeId8;
 function declareConstructor() {
   return (typeParameters, run, annotations) => {
@@ -7230,7 +7230,7 @@ var Json2 = /* @__PURE__ */ make8(/* @__PURE__ */ annotate(Json, {
     Type: "Schema.Json"
   })
 }));
-// node_modules/@opencode/schema/dist/schema.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/schema.js
 var PositiveInt = Int.check(isGreaterThan3(0));
 var NonNegativeInt = Int.check(isGreaterThanOrEqualTo3(0));
 var RelativePath = String5.pipe(brand("RelativePath"), annotate2({ identifier: "RelativePath" }));
@@ -7246,7 +7246,7 @@ var DateTimeUtcFromMillis = Finite.pipe(decodeTo2(DateTimeUtc, {
   encode: transform((value) => toEpochMillis2(value))
 }));
 
-// node_modules/@opencode/schema/dist/identifier.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/identifier.js
 var length = 26;
 var chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 var lastTimestamp = 0;
@@ -7269,10 +7269,10 @@ function create(descending, timestamp = Date.now()) {
   const bytes = crypto.getRandomValues(new Uint8Array(length - 12));
   return time + Array.from(bytes, (byte) => chars[byte % 62]).join("");
 }
-// node_modules/@opencode/schema/dist/project-id.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/project-id.js
 var ProjectID = String5.pipe(brand("Project.ID"), annotate2({ identifier: "Project.ID" }), statics((schema) => ({ global: schema.make("global") })));
 
-// node_modules/@opencode/schema/dist/workspace-id.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/workspace-id.js
 var WorkspaceID = String5.check(isStartingWith("wrk")).pipe(brand("Workspace.ID"), annotate2({ identifier: "Workspace.ID" }), statics((schema) => {
   const create = () => schema.make("wrk_" + ascending());
   return {
@@ -7285,7 +7285,7 @@ var WorkspaceID = String5.check(isStartingWith("wrk")).pipe(brand("Workspace.ID"
   };
 }));
 
-// node_modules/@opencode/schema/dist/location.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/location.js
 var Ref = Struct({
   directory: AbsolutePath,
   workspaceID: optional3(WorkspaceID)
@@ -7308,7 +7308,7 @@ var PublicInfo = Struct(omit(Info.fields, ["workspaceID"])).annotate({
   identifier: "Location.PublicInfo"
 });
 
-// node_modules/@opencode/schema/dist/event.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/event.js
 var ID = String5.check(isStartingWith("evt_")).pipe(brand("Event.ID"), annotate2({ identifier: "Event.ID" }), statics((schema) => ({ create: () => schema.make("evt_" + ascending()) })));
 var Seq = Int.check(isGreaterThanOrEqualTo3(0)).pipe(brand("Event.Seq"), annotate2({ identifier: "Event.Seq" }));
 var Version = Int.check(isGreaterThanOrEqualTo3(1)).pipe(brand("Event.Version"), annotate2({ identifier: "Event.Version" }));
@@ -7357,11 +7357,11 @@ function ephemeral(input) {
 function inventory(...definitions) {
   return Object.freeze(definitions);
 }
-// node_modules/@opencode/schema/dist/integration-id.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/integration-id.js
 var IntegrationID = String5.pipe(brand("Integration.ID"), annotate2({ identifier: "Integration.ID" }));
 var IntegrationMethodID = String5.pipe(brand("Integration.MethodID"), annotate2({ identifier: "Integration.MethodID" }));
 
-// node_modules/@opencode/schema/dist/credential.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/credential.js
 var ID2 = String5.pipe(brand("Credential.ID"), annotate2({ identifier: "Credential.ID" }), statics((schema) => ({ create: () => schema.make("cred_" + ascending()) })));
 var Updated = ephemeral({
   type: "credential.updated",
@@ -7410,7 +7410,7 @@ var CreateInput = Struct({
   activate: optional3(Boolean3)
 }).annotate({ identifier: "Credential.CreateInput" });
 
-// node_modules/@opencode/schema/dist/connection.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/connection.js
 var Status = Struct({
   status: Literals(["needs_auth"]),
   message: String5,
@@ -7429,7 +7429,7 @@ var EnvInfo = Struct({
   status: optional3(Status)
 }).annotate({ identifier: "Connection.EnvInfo" });
 var Info2 = Union2([CredentialInfo, EnvInfo]).pipe(toTaggedUnion("type")).annotate({ identifier: "Connection.Info" });
-// node_modules/@opencode/schema/dist/form.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/form.js
 var IDSchema = String5.check(isStartingWith("frm_")).pipe(brand("Form.ID"), annotate2({ identifier: "Form.ID" }));
 var ID3 = IDSchema.pipe(statics((schema) => ({ create: (id) => schema.make(id ?? "frm_" + ascending()) })));
 var Metadata = Record(String5, Unknown2).annotate({ identifier: "Form.Metadata" });
@@ -7540,7 +7540,7 @@ var Replied = ephemeral({ type: "form.replied", schema: { id: ID3, sessionID: St
 var Cancelled = ephemeral({ type: "form.cancelled", schema: { id: ID3, sessionID: String5 } });
 var Event2 = { Created, Replied, Cancelled, Definitions: inventory(Created, Replied, Cancelled) };
 
-// node_modules/@opencode/schema/dist/integration.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/integration.js
 var ID4 = IntegrationID;
 var MethodID = IntegrationMethodID;
 var OAuthMethod = Struct({
@@ -7620,7 +7620,7 @@ var CommandAttemptStatus = Union2([
   Struct({ status: Literal2("expired"), time: AttemptTime })
 ]).pipe(toTaggedUnion("status")).annotate({ identifier: "Integration.CommandAttemptStatus" });
 
-// node_modules/@opencode/schema/dist/model-compatibility.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/model-compatibility.js
 var ReasoningField = Union2([
   Literals(["reasoning", "reasoning_content", "reasoning_text"]),
   String5
@@ -7647,7 +7647,7 @@ var Compatibility = Struct({
 }).annotate({ identifier: "Model.Compatibility" });
 var ProviderCompatibility = Struct(omit(Compatibility.fields, ["supportsThinkingBlockBinding", "supportsEffortUpdates"])).annotate({ identifier: "Provider.Compatibility" });
 
-// node_modules/@opencode/schema/dist/provider.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/provider.js
 var ID5 = String5.pipe(brand("Provider.ID"), annotate2({ identifier: "Provider.ID" }), statics((schema) => ({
   opencode: schema.make("opencode"),
   anthropic: schema.make("anthropic"),
@@ -7722,10 +7722,10 @@ var Info5 = Struct({
 }).annotate({ identifier: "Provider.Info" }).pipe(statics(() => ({
   empty: (id) => ({ id, name: id, activation: "auto", package: "" })
 })));
-// node_modules/@opencode/schema/dist/money.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/money.js
 var USD = Finite.pipe(brand("Money.USD"), annotate2({ identifier: "Money.USD" }), statics((schema) => ({ zero: schema.make(0) })));
 var USDPerMillionTokens = Finite.pipe(brand("Money.USDPerMillionTokens"), annotate2({ identifier: "Money.USDPerMillionTokens" }), statics((schema) => ({ zero: schema.make(0) })));
-// node_modules/@opencode/schema/dist/tool.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/tool.js
 var field = optionalKey2(String5);
 var Freeform = Union2([
   Struct({ type: Literal2("text"), field }),
@@ -7755,7 +7755,7 @@ var FileContent = Struct({
 }).annotate({ identifier: "Tool.FileContent" });
 var Content = Union2([TextContent, FileContent]).pipe(toTaggedUnion("type")).annotate({ identifier: "Tool.Content" });
 
-// node_modules/@opencode/schema/dist/model.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/model.js
 var ID6 = String5.pipe(brand("Model.ID"));
 var Updated4 = ephemeral({ type: "model.updated", schema: {} });
 var Event5 = { Updated: Updated4, Definitions: inventory(Updated4) };
@@ -7865,12 +7865,12 @@ var Info6 = Struct({
     limit: { context: 200000, output: 32000 }
   })
 })));
-// node_modules/@opencode/schema/dist/session-id.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-id.js
 var SessionID = String5.check(isStartingWith("ses")).pipe(brand("SessionID"), annotate2({ identifier: "Session.ID" }), statics((schema) => ({
   create: () => schema.make("ses_" + descending())
 })));
 
-// node_modules/@opencode/schema/dist/permission.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/permission.js
 var ID7 = String5.check(isStartingWith("per")).pipe(brand("Permission.ID"), annotate2({ identifier: "Permission.ID" }), statics((schema) => ({ create: (id) => schema.make(id ?? "per_" + ascending()) })));
 var Source = Union2([
   Struct({
@@ -7911,7 +7911,7 @@ var Rule = Struct({
 }).annotate({ identifier: "Permission.Rule" });
 var Ruleset = ArraySchema(Rule).annotate({ identifier: "Permission.Ruleset" });
 
-// node_modules/@opencode/schema/dist/agent.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/agent.js
 var Updated5 = ephemeral({ type: "agent.updated", schema: {} });
 var ID8 = String5.pipe(brand("Agent.ID"), annotate2({ identifier: "Agent.ID" }));
 var Name = String5.pipe(brand("Agent.Name"));
@@ -7948,7 +7948,7 @@ var Event7 = {
   Updated: Updated5,
   Definitions: inventory(Updated5)
 };
-// node_modules/@opencode/schema/dist/artifact.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/artifact.js
 var ID9 = String5.check(isStartingWith("art_")).pipe(brand("Artifact.ID"), annotate2({ identifier: "Artifact.ID" }), statics((schema) => ({
   create: () => schema.make("art_" + ascending())
 })));
@@ -7997,7 +7997,7 @@ var Updated6 = ephemeral({
   schema: {}
 });
 var Event8 = { Updated: Updated6, Definitions: inventory(Updated6) };
-// node_modules/@opencode/schema/dist/command.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/command.js
 var Updated7 = ephemeral({ type: "command.updated", schema: {} });
 var Info9 = Struct({
   name: String5,
@@ -8007,7 +8007,7 @@ var Event9 = {
   Updated: Updated7,
   Definitions: inventory(Updated7)
 };
-// node_modules/@opencode/schema/dist/mcp.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/mcp.js
 class TimeoutConfig extends Class3("Mcp.TimeoutConfig")({
   startup: PositiveInt.pipe(optional3).annotate({
     description: "Maximum time in milliseconds to establish and initialize the MCP server."
@@ -8142,7 +8142,7 @@ var ResourceContent = Struct({
   uri: String5,
   contents: ArraySchema(ResourceContentPart)
 }).annotate({ identifier: "Mcp.ResourceContent" });
-// node_modules/@opencode/schema/dist/pty.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/pty.js
 var IDSchema2 = String5.check(isStartingWith("pty")).pipe(brand("PtyID"), annotate2({ identifier: "Pty.ID" }));
 var ID10 = IDSchema2.pipe(statics((schema) => {
   const create = () => schema.make("pty_" + ascending());
@@ -8180,7 +8180,7 @@ var UpdateInput2 = Struct({
     cols: PositiveInt
   }))
 });
-// node_modules/@opencode/schema/dist/project.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/project.js
 var ID11 = ProjectID;
 var Vcs = String5.check(isPattern2(/^[a-z][a-z0-9._-]*$/u)).annotate({
   identifier: "Project.Vcs"
@@ -8223,14 +8223,14 @@ var UpdateInput3 = Struct({
 }).annotate({ identifier: "Project.UpdateInput" });
 var Updated9 = ephemeral({ type: "project.updated", schema: Info11.fields });
 var Event11 = { Updated: Updated9, Definitions: inventory(Updated9) };
-// node_modules/@opencode/schema/dist/llm.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/llm.js
 var FinishReason = Literals(["stop", "length", "tool-calls", "content-filter", "error", "unknown"]);
 
-// node_modules/@opencode/schema/dist/session-metadata.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-metadata.js
 var SessionMetadata = Record(String5, Json2).annotate({
   identifier: "Session.Metadata"
 });
-// node_modules/@opencode/schema/dist/skill.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/skill.js
 var ID12 = String5.pipe(brand("Skill.ID"), annotate2({ identifier: "Skill.ID" }));
 var Name2 = String5.pipe(brand("Skill.Name"), annotate2({ identifier: "Skill.Name" }));
 var DirectorySource = Struct({
@@ -8272,7 +8272,7 @@ var Source2 = Object.assign(Union2([DirectorySource, UrlSource, EmbeddedSource])
   key: (source) => source.type === "directory" ? `directory:${source.path}` : source.type === "url" ? `url:${source.url}` : `embedded:${source.skill.id}`
 });
 
-// node_modules/@opencode/schema/dist/prompt.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/prompt.js
 var PromptMention = Struct({
   start: Finite,
   end: Finite,
@@ -8341,7 +8341,7 @@ var Prompt = Struct({
     ...input.skills === undefined ? {} : { skills: input.skills }
   })
 })));
-// node_modules/@opencode/schema/dist/shell.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/shell.js
 var IDSchema3 = String5.check(isStartingWith("sh_")).pipe(brand("Shell.ID"), annotate2({ identifier: "Shell.ID" }));
 var ID13 = IDSchema3.pipe(statics((schema) => {
   const create = () => schema.make("sh_" + ascending());
@@ -8393,7 +8393,7 @@ var Output = Struct({
   size: NonNegativeInt,
   truncated: Boolean3
 });
-// node_modules/@opencode/schema/dist/session-error.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-error.js
 var Error5 = Struct({
   type: String5,
   message: String5,
@@ -8401,9 +8401,9 @@ var Error5 = Struct({
   response: Struct({ body: String5 }).pipe(optional3),
   retryAfterMs: NonNegativeInt.pipe(optional3)
 }).annotate({ identifier: "Session.StructuredError" });
-// node_modules/@opencode/schema/dist/snapshot.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/snapshot.js
 var ID14 = String5.pipe(brand("Snapshot.ID"), annotate2({ identifier: "Snapshot.ID" }));
-// node_modules/@opencode/schema/dist/token-usage.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/token-usage.js
 var Info14 = Struct({
   input: Finite,
   output: Finite,
@@ -8414,7 +8414,7 @@ var Info14 = Struct({
   })
 }).annotate({ identifier: "TokenUsage.Info" });
 
-// node_modules/@opencode/schema/dist/session-message.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-message.js
 var ID15 = String5.check(isStartingWith("msg_")).pipe(brand("Session.Message.ID"), annotate2({ identifier: "Session.Message.ID" }), statics((schema) => ({
   create: () => schema.make("msg_" + ascending()),
   fromEvent: (eventID) => schema.make(eventID.replace(/^evt_/, "msg_"))
@@ -8639,7 +8639,7 @@ var MediaInfo = Union2([
   Compaction2,
   Idle
 ]).annotate({ identifier: "Session.Message.MediaInfo" });
-// node_modules/@opencode/schema/dist/file-diff.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/file-diff.js
 var Info16 = Struct({
   file: String5,
   patch: String5,
@@ -8656,7 +8656,7 @@ var LegacyInfo = Struct({
   status: Literals(["added", "deleted", "modified"]).pipe(optional3)
 }).annotate({ identifier: "FileDiff.LegacyInfo" });
 
-// node_modules/@opencode/schema/dist/session-revert.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-revert.js
 var Revert = Struct({
   messageID: ID15,
   partID: String5.pipe(optional3),
@@ -8713,14 +8713,14 @@ var PersistedRevert = Union2([PersistedCurrent, PersistedLegacy]).pipe(toTaggedU
     revert
   })
 })), annotate2({ identifier: "Session.Revert.Persisted" }));
-// node_modules/@opencode/schema/dist/instruction.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/instruction.js
 var Key2 = String5.check(isPattern2(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/u)).pipe(brand("Instruction.Key"), annotate2({ identifier: "Instruction.Key" }));
 var Hash = String5.check(isPattern2(/^[a-f0-9]{64}$/u)).pipe(brand("Instruction.Hash"), annotate2({ identifier: "Instruction.Hash" }));
 var Values = Record(Key2, Hash);
 var Removed = Literal2("removed");
 var removed = Removed.make("removed");
 var Delta = Record(String5, Union2([Hash, Removed]));
-// node_modules/@opencode/schema/dist/instruction-entry.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/instruction-entry.js
 var Key3 = String5.check(isPattern2(/^[a-z0-9][a-z0-9._-]*$/u)).annotate({
   identifier: "InstructionEntry.Key",
   description: "Instruction entry key (lowercase alphanumerics plus . _ -)"
@@ -8741,7 +8741,7 @@ class ValueTooLargeError extends TaggedError3()("InstructionEntryValueTooLargeEr
   message: String5
 }, { httpApiStatus: 413 }) {
 }
-// node_modules/@opencode/schema/dist/session-inbox.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-inbox.js
 var Delivery = Literals(["steer", "queue"]).annotate({
   identifier: "Session.Inbox.Delivery",
   description: "steer delivers before the agent's next model call, even mid-work. queue waits until the agent finishes its current work, then delivers one queued item at a time. Sending defaults to steer."
@@ -8792,13 +8792,13 @@ var Compaction3 = Struct({ ...Enqueued, ...CompactionItem.fields }).annotate({
 var Move = Struct({ ...Enqueued, ...MoveItem.fields }).annotate({ identifier: "Session.Inbox.Move" });
 var Info18 = Union2([User2, Synthetic2, Compaction3, Move]).pipe(toTaggedUnion("type"), annotate2({ identifier: "Session.Inbox.Info" }));
 var MediaInfo2 = Union2([MediaUser2, Synthetic2, Compaction3, Move]).pipe(toTaggedUnion("type"), annotate2({ identifier: "Session.Inbox.MediaInfo" }));
-// node_modules/@opencode/schema/dist/session-fork.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-fork.js
 var Boundary = Union2([
   Struct({ type: Literal2("before"), messageID: ID15 }),
   Struct({ type: Literal2("through"), messageID: ID15 })
 ]).annotate({ identifier: "Session.ForkBoundary" });
 
-// node_modules/@opencode/schema/dist/session-event.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session-event.js
 var Base2 = {
   sessionID: SessionID
 };
@@ -9322,7 +9322,7 @@ var EphemeralDefinitions = inventory(...Definitions.filter((definition) => defin
 var Durable = Union2(DurableDefinitions, { mode: "oneOf" }).annotate({ identifier: "Session.Event.Durable" }).pipe(toTaggedUnion("type"));
 var All = Union2([Durable, ...EphemeralDefinitions], { mode: "oneOf" }).pipe(toTaggedUnion("type"));
 
-// node_modules/@opencode/schema/dist/session.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/session.js
 var ID16 = SessionID;
 var Metadata3 = SessionMetadata;
 var ForkBoundary = Boundary;
@@ -9411,7 +9411,7 @@ var ListCursor = String5.pipe(brand("SessionsCursor"), annotate2({
   };
 }));
 
-// node_modules/@opencode/schema/dist/persistent-pty.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/persistent-pty.js
 var Info20 = Struct({
   ...Info10.fields,
   sessionID: ID16,
@@ -9464,7 +9464,7 @@ var Added = ephemeral({ type: "persistent-pty.added", schema: { sessionID: ID16,
 var Removed2 = ephemeral({ type: "persistent-pty.removed", schema: { sessionID: ID16, ptyID: ID10 } });
 var Updated11 = ephemeral({ type: "persistent-pty.updated", schema: { sessionID: ID16, terminal: Info20 } });
 var Event14 = { Added, Removed: Removed2, Updated: Updated11, Definitions: inventory(Added, Removed2, Updated11) };
-// node_modules/@opencode/schema/dist/reference.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/reference.js
 var Updated12 = ephemeral({ type: "reference.updated", schema: {} });
 var Event15 = { Updated: Updated12, Definitions: inventory(Updated12) };
 var LocalSource = Struct({
@@ -9488,7 +9488,7 @@ var Info21 = Struct({
   hidden: Boolean3.pipe(optional3),
   source: Source3
 }).annotate({ identifier: "Reference.Info" });
-// node_modules/@opencode/schema/dist/vcs.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/vcs.js
 var Branch = Struct({
   current: optional3(String5),
   default: optional3(String5)
@@ -9511,7 +9511,7 @@ var FileStatus = Struct({
   deletions: NonNegativeInt,
   status: Literals(["added", "deleted", "modified"])
 }).annotate({ identifier: "Vcs.FileStatus" });
-// node_modules/@opencode/schema/dist/websearch.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/websearch.js
 var ID17 = String5.pipe(brand("WebSearch.ID"), annotate2({ identifier: "WebSearch.ID" }));
 var Provider2 = Struct({
   id: ID17,
@@ -9542,7 +9542,7 @@ var Updated13 = ephemeral({
   schema: {}
 });
 var Event16 = { Updated: Updated13, Definitions: inventory(Updated13) };
-// node_modules/@opencode/schema/dist/worktree.js
+// node_modules/.bun/@opencode+schema@2.4.2/node_modules/@opencode/schema/dist/worktree.js
 var StrategyID = Trim.pipe(check(isNonEmpty()), brand("Worktree.StrategyID"));
 var CreateInput6 = Struct({
   projectID: ID11,
@@ -9591,7 +9591,7 @@ var Resolved = durable({
   }
 });
 var Event17 = { Updated: Updated14, Resolved, Definitions: inventory(Updated14, Resolved) };
-// src/efforts.ts
+// packages/opencode/src/efforts.ts
 var FALLBACKS = {
   "deepseek-v4-1-flash-1017": { medium: "high" }
 };
@@ -9602,7 +9602,7 @@ function effective(model, effort) {
   return effort === undefined ? undefined : FALLBACKS[model]?.[effort] ?? effort;
 }
 
-// src/messages.ts
+// packages/opencode/src/messages.ts
 function messages(prompt) {
   return prompt.flatMap((message) => {
     if (message.role === "system")
@@ -9668,7 +9668,7 @@ function output(value) {
   });
 }
 
-// src/process.ts
+// packages/opencode/src/process.ts
 import { spawn } from "node:child_process";
 import { access, readFile, realpath } from "node:fs/promises";
 import { constants } from "node:fs";
@@ -9677,7 +9677,7 @@ import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { StringDecoder } from "node:string_decoder";
 
-// node_modules/zod/v4/core/util.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/util.js
 function getEnumValues(entries) {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
   const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
@@ -10232,7 +10232,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// node_modules/zod/v4/core/core.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/core.js
 var _a;
 var _zodDesc = { value: undefined, enumerable: false };
 var _E = "captureStackTrace" in Error ? Error : null;
@@ -10350,7 +10350,7 @@ function config(newConfig) {
     Object.assign(globalConfig, newConfig);
   return globalConfig;
 }
-// node_modules/zod/v4/core/errors.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -10465,7 +10465,7 @@ function formatError(error, mapper = (issue) => issue.message) {
   return fieldErrors;
 }
 
-// node_modules/zod/v4/core/parse.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -10612,7 +10612,7 @@ var _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
 var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
-// node_modules/zod/v4/core/regexes.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][0-9a-z]{6,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
@@ -10669,7 +10669,7 @@ var boolean2 = /^(?:true|false)$/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// node_modules/zod/v4/core/checks.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a;
   inst._zod ?? (inst._zod = {});
@@ -10985,7 +10985,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// node_modules/zod/v4/core/doc.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/doc.js
 class Doc {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -11027,14 +11027,14 @@ ${content.join(`
   }
 }
 
-// node_modules/zod/v4/core/versions.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// node_modules/zod/v4/core/schemas.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a;
   inst ?? (inst = {});
@@ -12515,7 +12515,7 @@ function handleRefineResult(result, payload, input, inst) {
     payload.issues.push(issue(_iss));
   }
 }
-// node_modules/zod/v4/core/memoizer.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
 class $ZodCyclicError extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -12784,7 +12784,7 @@ function isBackEdge(ctx, value) {
   const backEdges = ctx[STATE]?.backEdges;
   return backEdges !== undefined && isRef(value) && backEdges.has(value);
 }
-// node_modules/zod/v4/locales/en.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/locales/en.js
 var error = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -12906,7 +12906,7 @@ function en_default() {
     localeError: error()
   };
 }
-// node_modules/zod/v4/core/registries.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/registries.js
 var _a2;
 class $ZodRegistry {
   constructor() {
@@ -12953,7 +12953,7 @@ function registry() {
 }
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
-// node_modules/zod/v4/core/api.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -13401,7 +13401,7 @@ function _check(fn, params) {
   ch._zod.check = fn;
   return ch;
 }
-// node_modules/zod/v4/core/to-json-schema.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -13924,7 +13924,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
 };
-// node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === undefined || value > agg[key])
     agg[key] = value;
@@ -14344,7 +14344,7 @@ var optionalProcessor = (schema, ctx, _json, params) => {
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
 };
-// node_modules/zod/v4/classic/errors.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -14389,7 +14389,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, undefi
   Parent: Error
 });
 
-// node_modules/zod/v4/classic/parse.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -14403,7 +14403,7 @@ var safeDecode = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// node_modules/zod/v4/classic/schemas.js
+// node_modules/.bun/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -15279,7 +15279,7 @@ function refine(fn, _params = {}) {
 function superRefine(fn, params) {
   return _superRefine(fn, params);
 }
-// src/protocol.ts
+// packages/opencode/src/protocol.ts
 var Catalog = object({
   type: literal("catalog"),
   version: string4(),
@@ -15330,7 +15330,7 @@ var Event18 = discriminatedUnion("type", [
   })
 ]);
 
-// src/process.ts
+// packages/opencode/src/process.ts
 async function python() {
   if (process.env.OPENCODE_VIBE_PYTHON)
     return process.env.OPENCODE_VIBE_PYTHON;
@@ -15465,7 +15465,7 @@ async function run2(request, emit, signal) {
   return complete;
 }
 
-// src/model.ts
+// packages/opencode/src/model.ts
 var ID18 = "openmistral";
 var PACKAGE = "@opencode/vibe-agent";
 
@@ -15619,7 +15619,7 @@ class VibeModel {
   }
 }
 
-// index.ts
+// packages/opencode/index.ts
 var API_PRICES = {
   "mistral-large-4-0": { input: 0.7, output: 2.1, cache: { read: 0.07, write: 0 } },
   "mistral-medium-latest": { input: 1.5, output: 7.5, cache: { read: 0.15, write: 0 } },
@@ -15660,7 +15660,7 @@ var ambiguousNames = (models) => {
   return new Set([...byName].filter(([, contexts]) => contexts.size > 1).map(([name]) => name));
 };
 var displayName = (model, ambiguous) => ambiguous.has(model.name) ? `${model.name} (${formatContext(model.context)} ctx)` : model.name;
-var OpenMistral_default = define({
+var opencode_default = define({
   id: "opencode.provider.openmistral",
   async setup(ctx) {
     if (ctx.location.workspaceID !== undefined)
@@ -15734,5 +15734,5 @@ var OpenMistral_default = define({
   }
 });
 export {
-  OpenMistral_default as default
+  opencode_default as default
 };

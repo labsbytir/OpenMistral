@@ -1,0 +1,7 @@
+{
+  "name": "@openmistral/openchamber",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenChamber extension assets: the dependency-free OpenCode plugin bundle in plugin/ and the provider icon. The extension manifest lives in the repository root package.json because OpenChamber installs from the repository root."
+}

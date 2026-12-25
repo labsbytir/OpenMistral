@@ -21,3 +21,4 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
+      - run: python3 -m py_compile packages/hermes/__init__.py

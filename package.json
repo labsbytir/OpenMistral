@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "author": "tir labs",
-  "description": "Mistral Vibe models in OpenCode and OpenChamber: the Vibe CLI's own login (OIDC), model catalog and completion transport as an OpenCode provider plugin.",
+  "description": "Mistral Vibe models in OpenCode, OpenChamber and Hermes Agent: the Vibe CLI's own login (OIDC), model catalog and completion transport packaged for each host.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/labsbytir/OpenMistral.git"
@@ -15,6 +15,8 @@
     "opencode-plugin",
     "openchamber",
     "openchamber-extension",
+    "hermes",
+    "hermes-plugin",
     "mistral",
     "vibe",
     "coding-agent"
@@ -25,28 +27,32 @@
     "printWidth": 120
   },
   "type": "module",
+  "workspaces": [
+    "packages/opencode",
+    "packages/openchamber"
+  ],
   "exports": {
-    ".": "./index.ts",
-    "./server": "./index.ts"
+    ".": "./packages/opencode/index.ts",
+    "./server": "./packages/opencode/index.ts"
   },
   "files": [
-    "index.ts",
-    "src",
-    "plugin",
+    "packages/opencode",
+    "packages/openchamber",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "bun test --timeout 30000",
-    "typecheck": "bun check --no-script",
-    "typecheck:tsc": "tsc --noEmit",
-    "build": "bun run build:plugin",
-    "build:plugin": "bun build index.ts --target node --format esm --outfile plugin/index.js && cp src/bridge.py plugin/bridge.py"
+    "build": "bun build packages/opencode/index.ts --target node --format esm --outfile packages/openchamber/plugin/index.js && cp packages/opencode/src/bridge.py packages/openchamber/plugin/bridge.py",
+    "test": "cd packages/opencode && bun test --timeout 30000",
+    "typecheck": "cd packages/opencode && bun check --no-script",
+    "typecheck:tsc": "cd packages/opencode && tsc --noEmit",
+    "check": "bun run typecheck && bun run test && bun run build"
   },
   "peerDependencies": {
     "@opencode/plugin": "^2.2.5"
   },
   "dependencies": {
+    "effect": "4.1.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -65,11 +71,11 @@
       "panel": {
         "id": "openmistral",
         "name": "OpenMistral",
-        "icon": "icon.svg"
+        "icon": "packages/openchamber/icon.svg"
       },
-      "opencodePlugin": "plugin",
+      "opencodePlugin": "packages/openchamber/plugin",
       "providerLogos": {
-        "openmistral": "icon.svg"
+        "openmistral": "packages/openchamber/icon.svg"
       }
     }
   }

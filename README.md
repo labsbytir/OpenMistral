@@ -42,9 +42,30 @@ Settings → Extensions → add `https://github.com/labsbytir/OpenMistral`, then
 OpenCode config it manages, so the provider appears without editing any config by hand.
 Where OpenChamber does not own that config it offers **Add to global config** instead.
 
+### Hermes Agent
+
+Copy `packages/hermes` into your Hermes home as a model-provider plugin:
+
+```sh
+mkdir -p ~/.hermes/plugins/model-providers
+cp -R packages/hermes ~/.hermes/plugins/model-providers/openmistral
+```
+
+Hermes talks to Vibe's ACP server (`vibe-acp`), so the same Vibe login serves it. See
+[packages/hermes/README.md](packages/hermes/README.md).
+
 Then `/connect` → **OpenMistral** → **Use Vibe login**, and pick a model in `/models`, for example
 `openmistral/mistral-medium-3.5#high`. Reconnect to refresh the inventory after changing Vibe's
 user model configuration. `/reload` reloads the plugin configuration.
+
+## Repository layout
+
+| Package | Host | What it is |
+|---|---|---|
+| `packages/opencode` | OpenCode | The provider plugin source (TypeScript) and the Python bridge, with its tests |
+| `packages/openchamber` | OpenChamber | The dependency-free plugin bundle in `plugin/` and the provider icon; the extension manifest is in the root `package.json` because OpenChamber installs from the repository root |
+| `packages/hermes` | Hermes Agent | A Python model-provider plugin that drives `vibe-acp` |
+
 
 ## Architecture
 
@@ -90,12 +111,13 @@ Set these in the **server's environment**, not just the terminal client.
 bun install
 bun run test
 bun run typecheck
-bun run build   # bundles plugin/index.js for the OpenChamber extension
+bun run build   # bundles packages/openchamber/plugin/index.js for the OpenChamber extension
 VIBE_TEST_PYTHON="$HOME/.local/share/uv/tools/mistral-vibe/bin/python" bun run test
 ```
 
-`plugin/` is the dependency-free bundle the OpenChamber extension hands to OpenCode; rebuild it with
-`bun run build` after changing the source.
+`packages/openchamber/plugin/` is the dependency-free bundle the OpenChamber extension hands to
+OpenCode; rebuild it with `bun run build` after changing the source. The Hermes plugin is plain
+Python: `python3 -m py_compile packages/hermes/__init__.py` checks it.
 
 ## License
 
