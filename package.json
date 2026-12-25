@@ -74,11 +74,15 @@
       "panel": {
         "id": "openmistral",
         "name": "OpenMistral",
-        "icon": "packages/openchamber/icon.svg"
+        "icon": "packages/openchamber/icon.svg",
+        "entry": "packages/openchamber/panel/index.html",
+        "mobile": true
       },
+      "page": true,
       "opencodePlugin": "packages/openchamber/plugin",
       "providerLogos": {
-        "openmistral": "packages/openchamber/icon.svg"
+        "openmistral": "packages/openchamber/icon.svg",
+        "mistral-vibe": "packages/openchamber/icon.svg"
       }
     }
   }
