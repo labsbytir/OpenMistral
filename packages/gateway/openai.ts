@@ -87,6 +87,16 @@ export class RequestError extends Error {
 
 const text = (value: string): Text => ({ type: "text", text: value })
 
+function assistantContent(content: OpenAIMessage["content"]): Part[] {
+  if (content == null) return []
+  if (typeof content === "string") return content ? [text(content)] : []
+  return content.flatMap((part): Part[] => {
+    if (part.type === "text") return part.text ? [text(part.text)] : []
+    if (part.type === "image_url") return [text("[image omitted: assistant messages cannot carry images]")]
+    return []
+  })
+}
+
 function imageFromUrl(url: string): Part {
   const match = /^data:([^;,]+);base64,(.*)$/s.exec(url)
   if (!match) throw new RequestError("image_url must be a base64 data URL", 400, "invalid_request_error", "unsupported_image")
@@ -130,7 +140,8 @@ export function toVibeRequest(body: ChatRequest, effort?: (model: string, level:
     if (message.role === "assistant") {
       const content: Part[] = []
       if (message.reasoning_content) content.push({ type: "reasoning", content: [text(message.reasoning_content)] })
-      content.push(...userContent(message.content))
+      // Assistant messages may only carry text, reasoning and tool calls on the wire.
+      content.push(...assistantContent(message.content))
       for (const call of message.tool_calls ?? []) {
         if (!call?.id || !call.function?.name) throw new RequestError("tool_calls need an id and a function name")
         toolNames.set(call.id, call.function.name)

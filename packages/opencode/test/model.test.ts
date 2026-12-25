@@ -125,3 +125,23 @@ test("replaces a reasoning level the model refuses and offers the rest", async (
   expect(offered("deepseek-v4-1-flash-1017", "high")).toBe(true)
   expect(offered("other-model", "medium")).toBe(true)
 })
+
+test("sanitizes assistant parts Vibe rejects instead of failing the request", () => {
+  const converted = messages([
+    {
+      role: "assistant",
+      content: [
+        { type: "text", text: "here is the chart" },
+        { type: "file", mediaType: "image/png", data: new Uint8Array([1, 2, 3]) },
+        { type: "tool-result", toolCallId: "c1", toolName: "read", output: { type: "text", value: "file body" } },
+        { type: "step-start" } as never,
+      ],
+    },
+  ])
+  expect(converted).toHaveLength(1)
+  const parts = converted[0].content
+  expect(parts.every((part) => part.type === "text")).toBe(true)
+  expect(parts[0]).toEqual({ type: "text", text: "here is the chart" })
+  expect(parts[1]).toMatchObject({ type: "text", text: expect.stringContaining("image/png") })
+  expect(parts[2]).toEqual({ type: "text", text: "file body" })
+})

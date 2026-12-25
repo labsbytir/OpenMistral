@@ -9621,6 +9621,7 @@ function messages(prompt) {
           }
         ];
       });
+    const assistant = message.role === "assistant";
     const content = message.content.flatMap((part) => {
       if (part.type === "text")
         return part.text ? [{ type: "text", text: part.text }] : [];
@@ -9636,16 +9637,30 @@ function messages(prompt) {
           }
         ];
       if (part.type === "file") {
+        if (assistant)
+          return [{ type: "text", text: "[attached " + part.mediaType + " omitted: assistant file parts are not supported]" }];
         if (part.data instanceof URL)
           throw new Error("Vibe requires downloaded image attachments");
         return [
           image(typeof part.data === "string" ? part.data : Buffer.from(part.data).toString("base64"), part.mediaType)
         ];
       }
-      throw new Error(`Unsupported Vibe message part: ${part.type}`);
+      if (assistant && part.type === "tool-result")
+        return [{ type: "text", text: toolResultText(part.output) }];
+      return [];
     });
     return content.length ? [{ role: message.role, content }] : [];
   });
+}
+function toolResultText(value) {
+  if (value.type === "text" || value.type === "error-text")
+    return value.value;
+  if (value.type === "json" || value.type === "error-json")
+    return JSON.stringify(value.value);
+  if (value.type === "execution-denied")
+    return value.reason ?? "Tool execution denied";
+  return value.value.map((part) => part.type === "text" ? part.text : "[" + part.type + "]").join(`
+`);
 }
 function image(data, media) {
   if (!media.startsWith("image/"))
@@ -9664,7 +9679,7 @@ function output(value) {
       return { type: "text", text: part.text };
     if (part.type === "image-data" || part.type === "file-data")
       return image(part.data, part.mediaType);
-    throw new Error(`Unsupported Vibe tool output: ${part.type}`);
+    throw new Error("Unsupported Vibe tool output: " + part.type);
   });
 }
 

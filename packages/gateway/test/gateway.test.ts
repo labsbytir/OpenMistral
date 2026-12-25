@@ -114,6 +114,25 @@ test("rejects a wrong bearer token", async () => {
   expect(response.status).toBe(401)
 })
 
+test("assistant image_url becomes a text placeholder, never an image part", async () => {
+  requests.length = 0
+  await call(create(), "/v1/chat/completions", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      model: "m1",
+      messages: [
+        { role: "assistant", content: [{ type: "image_url", image_url: { url: "data:image/png;base64,AQID" } }, { type: "text", text: "chart" }] },
+        { role: "user", content: "what is this?" },
+      ],
+    }),
+  })
+  const request = requests.at(-1) as { messages: { role: string; content: { type: string }[] }[] }
+  const assistant = request.messages[0]
+  expect(assistant.role).toBe("assistant")
+  expect(assistant.content.every((part) => part.type === "text")).toBe(true)
+})
+
 test("rejects non-data image URLs before reaching Vibe", async () => {
   const response = await call(create(), "/v1/chat/completions", {
     method: "POST",

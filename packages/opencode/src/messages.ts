@@ -32,6 +32,12 @@ export function messages(prompt: LanguageModelV3Prompt): Message[] {
           },
         ]
       })
+    // Vibe (and the OpenAI Chat wire behind it) only accepts text, reasoning and
+    // tool-call content in assistant messages. History can carry anything else
+    // there (an attached image, a folded tool result, step markers), and one such
+    // part fails the whole request, so assistant content is sanitized instead of
+    // forwarded as-is.
+    const assistant = message.role === "assistant"
     const content = message.content.flatMap((part): Part[] => {
       if (part.type === "text") return part.text ? [{ type: "text", text: part.text }] : []
       if (part.type === "reasoning")
@@ -46,15 +52,26 @@ export function messages(prompt: LanguageModelV3Prompt): Message[] {
           },
         ]
       if (part.type === "file") {
+        if (assistant)
+          return [{ type: "text", text: "[attached " + part.mediaType + " omitted: assistant file parts are not supported]" }]
         if (part.data instanceof URL) throw new Error("Vibe requires downloaded image attachments")
         return [
           image(typeof part.data === "string" ? part.data : Buffer.from(part.data).toString("base64"), part.mediaType),
         ]
       }
-      throw new Error(`Unsupported Vibe message part: ${part.type}`)
+      if (assistant && part.type === "tool-result") return [{ type: "text", text: toolResultText(part.output) }]
+      // step-start, effort and other markers carry no model-facing content.
+      return []
     })
     return content.length ? [{ role: message.role, content }] : []
   })
+}
+
+function toolResultText(value: LanguageModelV3ToolResultOutput): string {
+  if (value.type === "text" || value.type === "error-text") return value.value
+  if (value.type === "json" || value.type === "error-json") return JSON.stringify(value.value)
+  if (value.type === "execution-denied") return value.reason ?? "Tool execution denied"
+  return value.value.map((part) => (part.type === "text" ? part.text : "[" + part.type + "]")).join("\n")
 }
 
 function image(data: string, media: string): Image {
@@ -69,6 +86,6 @@ function output(value: LanguageModelV3ToolResultOutput): (Text | Image)[] {
   return value.value.map((part): Text | Image => {
     if (part.type === "text") return { type: "text", text: part.text }
     if (part.type === "image-data" || part.type === "file-data") return image(part.data, part.mediaType)
-    throw new Error(`Unsupported Vibe tool output: ${part.type}`)
+    throw new Error("Unsupported Vibe tool output: " + part.type)
   })
 }
